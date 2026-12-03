@@ -87,7 +87,9 @@ def main(**kwargs):
                 try:
                     dirpath = outpath / pid[0] / pid[1] / pid[2]
                 except IndexError as err:
-                    err.add_note(f"Failed creation of output path from puri: '{puri}'")
+                    err.add_note(
+                        f"Failed creation of output path from puri: '{puri}'\ndata:\n{pformat(data, indent=2)} "
+                    )
                     raise err
                 dirpath.mkdir(parents=True, exist_ok=True)
                 filepath = dirpath / f"{pid}.json"

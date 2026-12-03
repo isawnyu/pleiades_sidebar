@@ -8,6 +8,7 @@
 """
 Define a class for generating sidebar data from multiple sources
 """
+
 import logging
 from os import environ
 from pleiades_sidebar.cflagoapi import CFLAGOAPIDataset
@@ -139,6 +140,7 @@ class Generator:
                         logger.error(
                             f"Non-existent Pleiades place {puri} referenced in {ns}. Ignored.\n{pformat(data_items)}"
                         )
+                        del sidebar[puri]
                         continue
                     for r in pleiades_place["references"]:
                         if r["accessURI"]:
