@@ -102,6 +102,10 @@ def main(**kwargs):
                         )
                         continue
                 with open(filepath, "w", encoding="utf-8") as f:
+                    for datum in data:
+                        datum["links"] = sorted(
+                            datum["links"], key=lambda x: x["identifier"]
+                        )
                     json.dump(data, f, ensure_ascii=False, indent=4)
                 del f
             logger.info(f"Wrote sidebar JSON to {str(outpath)}")
